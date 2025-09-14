@@ -1,0 +1,48 @@
+ublic class Main {
+    public static void main(String[] args) {
+        User admin = new Admin("Julio", "julio@email.com");
+        System.out.println(admin);
+    }
+}
+
+abstract class User {
+    private static int nextId = 1;
+
+    private int id;
+    private String name;
+    private String email;
+
+    public User(String name, String email) {
+        this.id = nextId++;
+        this.name = name;
+        this.email = email;
+    }
+
+    // Getters
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public abstract String getRole();
+
+    public String toString() {
+        return "ID: " + id + ", Nome: " + name + ", Email: " + email + ", Cargo: " + getRole();
+    }
+}
+
+class Admin extends User {
+    public Admin(String name, String email) {
+        super(name, email);
+    }
+    public String getRole() {
+        return "Admin";
+    }
+}
